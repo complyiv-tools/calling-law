@@ -182,5 +182,6 @@ const auth=v=>`<div class="auth"><span class="cit">${esc(v.c)}</span>${v.u?link(
 const fedAuth=t=>`<div class="auth"><span class="cit">Federal · ${esc(t.fc)}</span>${link(t.fu,"Source ↗")}</div>`;
 
 window.CIV={D,S,BY,$,esc,toM,fmt12,short,isRule,link,ECFR,USC227,GROUPS,TOPICS,TBY,L,statusOf,ST_LABEL,MAPS,COUNT,textOn,HATCH,USMap,auth,fedAuth,shell,openPalette};
-document.addEventListener("DOMContentLoaded",shell);
+document.documentElement.classList.add("intro");
+document.addEventListener("DOMContentLoaded",()=>{shell();setTimeout(()=>document.documentElement.classList.remove("intro"),1100);});
 })();

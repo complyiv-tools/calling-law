@@ -784,3 +784,46 @@ details.grp>.rlist{border-top:1px solid var(--line);background:color-mix(in srgb
 .sdot.same{background:var(--ok)}
 .sdot.none{background:var(--sev0);border:1px solid var(--line)}
 .sdet .srow.cur{background:color-mix(in srgb,var(--gold) 10%,var(--surface));box-shadow:inset 3px 0 0 var(--gold)}
+
+/* ===== motion ===== */
+/* page-to-page: cross-document view transitions (Chrome, Edge, Safari 18.2+) */
+@view-transition{navigation:auto}
+.side{view-transition-name:sidebar}
+.topbar{view-transition-name:topbar}
+::view-transition-old(root){animation:vtOut .16s ease-in both}
+::view-transition-new(root){animation:vtIn .3s ease-out both}
+::view-transition-group(sidebar),::view-transition-group(topbar){animation-duration:.2s}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
+/* first paint: content rises in, staggered */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
+.intro .pg>*,.intro .pg .mods>*,.intro .pg .grid2>*,.intro .pg .grid3>*,.intro .pg .fedgrid>*,.intro .pg .lawgrid>*,.intro .pg .kband>*,.intro .pg .tsel>*,.intro .pg .mapgrid2>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.intro .pg>*:nth-child(2){animation-delay:.05s}.intro .pg>*:nth-child(3){animation-delay:.1s}.intro .pg>*:nth-child(4){animation-delay:.15s}.intro .pg>*:nth-child(5){animation-delay:.2s}.intro .pg>*:nth-child(n+6){animation-delay:.25s}
+.intro .pg .mods>*:nth-child(2),.intro .pg .grid2>*:nth-child(2),.intro .pg .kband>*:nth-child(2),.intro .pg .tsel>*:nth-child(2),.intro .pg .mapgrid2>*:nth-child(2),.intro .pg .fedgrid>*:nth-child(2),.intro .pg .lawgrid>*:nth-child(2){animation-delay:.12s}
+.intro .pg .mods>*:nth-child(3),.intro .pg .kband>*:nth-child(3),.intro .pg .tsel>*:nth-child(3),.intro .pg .fedgrid>*:nth-child(3),.intro .pg .lawgrid>*:nth-child(3){animation-delay:.18s}
+.intro .pg .mods>*:nth-child(4),.intro .pg .kband>*:nth-child(4),.intro .pg .tsel>*:nth-child(4),.intro .pg .fedgrid>*:nth-child(4),.intro .pg .lawgrid>*:nth-child(4){animation-delay:.24s}
+.intro .pg .mods>*:nth-child(n+5),.intro .pg .kband>*:nth-child(n+5),.intro .pg .tsel>*:nth-child(n+5),.intro .pg .fedgrid>*:nth-child(n+5),.intro .pg .lawgrid>*:nth-child(n+5){animation-delay:.3s}
+/* content that re-renders in place fades in softly */
+#stepbody>*,#bbody>*,#issues>*,#detail>*,#exdet>*,#ulist>*,#tintro>*,#tlist>li,#jb>tr{animation:fadeIn .28s ease-out both}
+#bbody>*:nth-child(2){animation-delay:.04s}#bbody>*:nth-child(n+3){animation-delay:.08s}
+.pal{animation:popIn .18s ease-out both}
+.pal-back{animation:vtIn .18s ease-out both}
+/* map recolors smoothly */
+.sp{transition:fill .35s ease,filter .15s,stroke .15s}
+.sl{transition:fill .35s ease}
+/* interactive polish */
+.btn,.side nav a,.tbtn,.btab,.opt,.presets button,.selchips button,.daytabs button,.ufilters button,.exlist button,.search-btn,.chip,.seg button,.subnav a{transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .18s}
+.btn:active:not(:disabled),.opt:active,.tbtn:active{transform:scale(.98)}
+.card{transition:box-shadow .2s,border-color .2s}
+.mod:hover,.ucard:hover,.lawc:hover,.rcard:hover{box-shadow:0 6px 20px rgba(15,27,45,.08)}
+.opt:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(15,27,45,.07)}
+.btab{transition:color .18s,border-color .25s}
+details.grp>.rlist,details.quote blockquote,.lawc details .parts{animation:fadeIn .25s ease-out both}
+.steps .n{transition:background-color .25s,color .25s}
+.bar,.safeband{transition:left .3s ease,width .3s ease}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}
+}
